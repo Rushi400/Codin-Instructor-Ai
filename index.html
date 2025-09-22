@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coding Instructor AI - Dark Dashboard</title>
+  <style>
+    /* Reset & base */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: #121421;
+      color: #cfd8dc;
+      display: flex;
+      min-height: 100vh;
+    }
+    a, button {
+      cursor: pointer;
+    }
+    
+    /* Sidebar */
+    .sidebar {
+      background: #1e2331;
+      width: 240px;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      color: #94a4ba;
+      flex-shrink: 0;
+    }
+    .sidebar .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      font-weight: 700;
+      font-size: 22px;
+      color: #3db7f4;
+    }
+    .sidebar .logo svg {
+      width: 28px;
+      height: 28px;
+      fill: #3db7f4;
+    }
+    .sidebar nav {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #94a4ba;
+      font-weight: 600;
+      transition: background 0.3s, color 0.3s;
+    }
+    .sidebar nav a:hover,
+    .sidebar nav a.active {
+      background: #3db7f4;
+      color: #fff;
+    }
+    .sidebar nav a svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+    
+    /* Main Content */
+    .main {
+      flex-grow: 1;
+      padding: 30px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #cfd8dc;
+      font-size: 28px;
+      font-weight: bold;
+    }
+    .header .highlight {
+      color: #3db7f4;
+    }
+    .header .actions {
+      display: flex;
+      gap: 15px;
+    }
+    .header button {
+      background: #1e2331;
+      color: #94a4ba;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .header button:hover {
+      background: #3db7f4;
+      color: white;
+    }
+    .header button svg {
+      stroke: currentColor;
+      stroke-width: 2;
+      width: 18px;
+      height: 18px;
+    }
+    
+    /* Stats Section */
+    .stats {
+      display: flex;
+      gap: 30px;
+      background: #1e2331;
+      border-radius: 15px;
+      padding: 25px 30px;
+    }
+    .card {
+      flex: 1;
+      background: #282c3a;
+      border-radius: 15px;
+      padding: 20px 25px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      color: #89b4ff;
+    }
+    .card .icon {
+      font-size: 28px;
+      color: #6bb5f8;
+    }
+    .card .number {
+      font-size: 36px;
+      font-weight: bold;
+      color: #73a0ff;
+    }
+    .card .label {
+      font-size: 14px;
+      color: #a0acbd;
+      font-weight: 600;
+      margin-top: -5px;
+    }
+    
+    /* Popular Topics */
+    .topics {
+      background: #1e2331;
+      border-radius: 15px;
+      padding: 20px 25px;
+      color: #cfd8dc;
+      max-width: 320px;
+    }
+    .topics h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffb74d;
+    }
+    .topics ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .topics ul li::before {
+      content: '>';
+      color: #3db7f4;
+      margin-right: 8px;
+      font-weight: 700;
+    }
+    
+    /* Ask a Question Form */
+    .ask-section {
+      background: #1e2331;
+      border-radius: 15px;
+      padding: 20px 25px;
+      color: #cfd8dc;
+      max-width: 900px;
+    }
+    .ask-section h3 {
+      font-weight: 700;
+      font-size: 20px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #5bb3ff;
+    }
+    .ask-section .info {
+      background: #282c3a;
+      border-left: 4px solid #5bb3ff;
+      padding: 15px 15px 15px 20px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      line-height: 1.4;
+      color: #b0bec5;
+    }
+    .ask-section .info svg {
+      stroke: #5bb3ff;
+      stroke-width: 2;
+      width: 16px;
+      height: 16px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    
+    /* Textarea and Button */
+    textarea {
+      width: 100%;
+      border-radius: 12px;
+      border: none;
+      background: #282c3a;
+      color: #cfd8dc;
+      font-size: 16px;
+      padding: 16px 18px;
+      resize: vertical;
+      min-height: 120px;
+      font-family: inherit;
+      outline: none;
+      box-shadow: inset 0 0 8px #3db7f4;
+      transition: box-shadow 0.3s ease;
+    }
+    textarea:focus {
+      box-shadow: inset 0 0 12px #74aeff;
+    }
+    button.ask-btn {
+      background: #3db7f4;
+      color: white;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 18px;
+      transition: background 0.3s ease;
+      width: 150px;
+      align-self: flex-end;
+      cursor: pointer;
+    }
+    button.ask-btn:hover {
+      background: #73a0ff;
+    }
+    
+    /* Responsive */
+    @media (max-width: 900px) {
+      .stats {
+        flex-direction: column;
+        gap: 20px;
+      }
+      .topics, .ask-section {
+        max-width: 100%;
+      }
+    }
+    
+    
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#3db7f4" stroke-width="2"/><path d="M8 12l3 3 5-5" stroke="#3db7f4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Code Mentor <span style="color:#3db7f4">AI</span>
+    </div>
+    <nav>
+      <a href="#" class="active" title="Dashboard">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 12h6v9H3v-9zM15 3h6v18h-6V3zM9 8h6v14H9V8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        Dashboard
+      </a>
+      <a href="#" title="History">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        History
+      </a>
+      <a href="#" title="Tutorials">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 9h18M3 15h18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        Tutorials
+      </a>
+      <a href="#" title="Playground">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 19h16M4 5h16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        Playground
+      </a>
+      <a href="#" title="Settings">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a7.5 7.5 0 000-6m0 0a7.5 7.5 0 01-9.8 0m9.8 0V9" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        Settings
+      </a>
+    </nav>
+  </div>
+  <div class="main">
+    <header class="header">
+      <h1>
+        Coding <span class="highlight">Instructor AI</span>
+      </h1>
+      <div class="actions">
+        <button title="Dark Mode">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/><path d="M12 1v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Dark Mode
+        </button>
+        <button title="Profile">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/><path d="M5 21v-2a4 4 0 014-4h6a4 4 0 014 4v2" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          Profile
+        </button>
+      </div>
+    </header>
+    <section class="stats">
+      <div class="card">
+        <div class="icon">🔗</div>
+        <div class="number">1,248</div>
+        <div class="label">Questions Solved</div>
+      </div>
+      <div class="card">
+        <div class="icon">🌐</div>
+        <div class="number">24</div>
+        <div class="label">Languages</div>
+      </div>
+    </section>
+    <section class="topics">
+      <h3>🔥 Popular Topics</h3>
+      <ul>
+        <li>JavaScript Closures</li>
+        <li>Python Decorators</li>
+        <li>React Hooks</li>
+        <li>Recursion Patterns</li>
+        <li>Async/Await</li>
+      </ul>
+    </section>
+    <section class="ask-section">
+      <h3>❓ Ask a Coding Question</h3>
+      <div class="info">
+        <svg viewBox="0 0 24 24" fill="none" style="vertical-align:middle"><circle cx="12" cy="12" r="10" stroke="#5bb3ff" stroke-width="2"/><path d="M12 8v4M12 16h.01" stroke="#5bb3ff" stroke-width="2" stroke-linecap="round"/></svg>
+        <strong>How to use:</strong> Ask any coding-related question in any programming language. The AI is specialized to help with coding problems and concepts.<br />
+        For non-coding questions, responses may be unpredictable!
+      </div>
+      <textarea placeholder="Type your coding question here..."></textarea>
+      <button class="ask-btn">Ask Instructor</button>
+    </section>
+  </div>
+</body>
+</html>
+
+
+
+<script>
+  const askBtn = document.querySelector('.ask-btn');
+  const textarea = document.querySelector('textarea');
+  const main = document.querySelector('.main');
+
+  // Create response display area dynamically below textarea
+  const responseDiv = document.createElement('div');
+  responseDiv.style.marginTop = '20px';
+  responseDiv.style.padding = '15px';
+  responseDiv.style.background = '#23283f';
+  responseDiv.style.color = '#a0aec0';
+  responseDiv.style.borderRadius = '10px';
+  responseDiv.style.minHeight = '80px';
+  
+  // Append after textarea
+  textarea.parentElement.appendChild(responseDiv);
+
+  askBtn.addEventListener('click', async () => {
+    const question = textarea.value.trim();
+    if(!question) {
+      alert('Please enter a question');
+      return;
+    }
+
+    responseDiv.textContent = 'Thinking...';
+
+    try {
+      const res = await fetch('/ask', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ question })
+      });
+
+      if(!res.ok) throw new Error('Network response error');
+
+      const data = await res.json();
+
+      responseDiv.textContent = data.text || 'No response from AI.';
+
+    } catch (error) {
+      responseDiv.textContent = 'Error: ' + error.message;
+    }
+  });
+</script>
